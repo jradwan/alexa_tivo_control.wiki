@@ -1,1 +1,1 @@
-Welcome to the alexa_tivo_control wiki!
+Welcome to the TiVo Control Wiki!
