@@ -1,2 +1,2 @@
 * change channels by name (NBC, FOX, ESPN, Comedy Central, etc.)
-* auto-record (don't just display record dialog, actually start recording)
+* auto-record (actually start recording instead of just displaying recording dialog)
