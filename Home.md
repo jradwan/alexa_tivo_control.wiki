@@ -1,5 +1,8 @@
 Welcome to the TiVo Control Wiki!
 
+### Known Issues
+_ channel changing does not work on the TiVo Mini
+
 ### Sample Commands
 
 _"Alexa, ask TiVo for help"_ adds a card to the app:
@@ -7,3 +10,4 @@ _"Alexa, ask TiVo for help"_ adds a card to the app:
 
 _"Alexa, ask TiVo to list my providers"_ lists currently enabled providers and adds a card to the app:
  [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/card-providers.png]]
+
