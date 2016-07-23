@@ -1,7 +1,7 @@
 Welcome to the TiVo Control Wiki!
 
 ### Known Issues
-_ channel changing does not work on the TiVo Mini
+* channel changing does not work on the TiVo Mini
 
 ### Sample Commands
 
