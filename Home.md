@@ -6,7 +6,6 @@ Welcome to the TiVo Control Wiki!
 
 ### Known Issues
 * channel changing does not work on the TiVo Mini
-* once a provider is launched, Tivo no longer responds to commands?
 
 ### Sample Commands
 
