@@ -1,14 +1,41 @@
-1. Clone this repository into your Alexa-App-Server apps directory:
+1. Install [nvm](https://github.com/creationix/nvm):
    ```
+   sudo curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.32.1/install.sh | bash
+   ```
+
+2. Install [Node.js](https://nodejs.org/en/blog/release/v0.10.36/):
+   ```
+   nvm install v0.10.36
+   nvm alias default v0.10.36
+   ```
+
+3. Install [alexa-app-server](https://www.npmjs.com/package/alexa-app-server) (these instructions assume /usr/local and refer to /usr/local/alexa-app-server as $ALEXA_HOME):
+   ```
+   cd /usr/local
+   git clone https://github.com/matt-kruse/alexa-app-server.git
+   ```
+
+4. Make any changes to $ALEXA_HOME/examples/server.js to reflect your environment (like the listening port). Refer to the [documentation](https://www.npmjs.com/package/alexa-app-server) for the available settings. You can also comment out (or delete) the .preRequest and .postRequest lines. Here's a sample of what my server.js looks like:
+   ```
+   var AlexaAppServer = require("./index.js");
+   AlexaAppServer.start( {
+        port:8196
+   } );
+   ```
+
+5. Clone this repository into your alexa-app-server apps directory:
+   ```
+   cd $ALEXA_HOME/examples/apps
    git clone https://github.com/jradwan/alexa_tivo_control.git
    ```
 
-2. Install any missing dependencies (telnet-client, etc.):
+6. Install any missing dependencies (telnet-client, log-timestamp, etc.). This will create a node_modules directory with the prerequisite modules:
    ```
+   cd $ALEXA_HOME/examples/apps/alexa_tivo_control
    npm install
    ```
 
-3. Copy config_example.json to config.json:
+7. Copy $ALEXA_HOME/examples/apps/alex_tivo_control/config_example.json to config.json:
    ```
    cp config_example.json config.json
    ```
@@ -49,8 +76,9 @@
 
    These settings are used to dynamically generate remote key-presses for menu navigation so incorrect settings could cause unexpected navigation.
 
-4. Start the Alexa-App-Server:
+8. Start the alexa-app-server:
    ```
+   cd $ALEXA_HOME/examples
    node server.js
    ```
 
@@ -58,15 +86,23 @@
    ```
    Serving static content from: public_html
    Loading server-side modules from: server
-      Loaded /opt/alexa-app-server/server/login.js
+      Loaded /usr/local/alexa-app-server/examples/server/login.js
    Loading apps from: apps
-      Loaded app [alexa_tivo_control] at endpoint: /tivo_control
-   Listening on HTTP port 8085
+   [2016-12-21T19:34:09.285Z]    Loaded app [alexa_tivo_control] at endpoint: /alexa/tivo_control
+   [2016-12-21T19:34:09.287Z]    Loaded app [hello_world] at endpoint: /alexa/helloworld
+   [2016-12-21T19:34:09.288Z]    Loaded app [number_guessing_game] at endpoint: /alexa/guessinggame
+   [2016-12-21T19:34:09.290Z] Listening on HTTP port 8196
    ```
 
-5. Enable the network remote control on your TiVo (under Settings & Messages > Remote, CableCARD, & Devices > Network Remote Control. Your TiVo's IP address must be accessible (via telnet on the same local network) from your Alexa-App-Server.
+   _Tip:_ check out [this init script](https://github.com/chovy/node-startup/blob/master/init.d/node-app) if you want to have your alexa-app-server start automatically, run in the background, and log the console output to a file.
 
-6. In a browser, open the TiVo Control endpoint on your Alexa-App-Server (i.e., http://localhost:8085/tivo_control) and you should see the Alexa Tester page. Here you can set the "Type" field to "IntentRequest", choose an "Intent" (i.e., action) from the dropdown menu, and click "Send Request" to trigger the intent.
+   _Tip #2:_ you can delete the helloworld and guessinggame directories (under $ALEXA_HOME/examples/apps) if you don't want those skills to run on your alexa-app-server.
+
+   _Tip #3:_ you may also want to edit/customize the index.html file in the $ALEXA_HOME/examples/public_html folder.
+
+9. Enable the network remote control on your TiVo (under Settings & Messages > Remote, CableCARD, & Devices > Network Remote Control. Your TiVo's IP address must be accessible (via telnet on the same local network) from the machine running alexa-app-server.
+
+10. In a browser, open the TiVo Control endpoint on your alexa-app-server (ex., http://localhost:8196/alexa/tivo_control) and you should see the Alexa Tester page. Here you can set the "Type" field to "IntentRequest", choose an "Intent" (i.e., action) from the dropdown menu, and click "Send Request" to trigger the intent.
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-tester.png]]
    
@@ -84,25 +120,25 @@
 
    You can test the other intents (such as launching the video/audio providers) on this page to confirm your configuration settings.
    
-7. In order to link TiVo Control to your Amazon Echo, you'll need an [Amazon Developer](https://developer.amazon.com/home.html) account and your Alexa-App-Server must be available over the public internet via SSL (HTTPS). In the Alexa Skills Kit area of the developer console, click "Add a New Skill." Name your skill (ex. TiVo Control) and set an invocation name (ex. tivo).
+11. In order to link TiVo Control to your Amazon Echo, you'll need an [Amazon Developer](https://developer.amazon.com/home.html) account and your alexa-app-server _must_ be available over the public internet via SSL (HTTPS). In the Alexa Skills Kit area of the developer console, click "Add a New Skill." Name your skill (ex. TiVo Control) and set an invocation name (ex. tivo).
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill01.png]]   
    
-8. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the Alexa Tester page (see step 6).
+12. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the Alexa Tester page (see step 6).
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill02.png]]
 
-9. On the Configuration page, select HTTPS for the "Endpoint" and fill in the URL of your Alexa-App-Server and TiVo Control endpoint. Remember the URL must be accessible via HTTPS over the public internet (setting up that configuration is outside the scope of this document).
+13. On the Configuration page, select HTTPS for the "Endpoint" and fill in the URL of your alexa-app-server and TiVo Control endpoint. Remember the URL _must_ be accessible via HTTPS over the public internet (setting up that configuration is outside the scope of this document).
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill03.png]]
 
-10. Save the skill. Copy the "Application Id" from the "Skill Information Page" into the alexaAppId attribute in the config.json file (from step 3 above) and restart your Alexa-App-Server.
+14. Save the skill. Copy the "Application Id" from the "Skill Information Page" into the alexaAppId attribute in the config.json file (from step 3 above) and restart your alexa-app-server.
 
-11. On the Test page, enter a sample utterance (ex. pause) and click "Ask TiVo Control." If your setup is correct, the Alexa skill on the Amazon servers will send a JSON request to your endpoint and a response should be received.
+15. On the Test page, enter a sample utterance (ex. pause) and click "Ask TiVo Control." If your setup is correct, the Alexa skill on the Amazon servers will send a JSON request to your endpoint and a response should be received.
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill04.png]]
    
-12. The skill should now be active on your Echo account (as a development skill in test mode). You can confirm this by looking at the "Your Skills" page on your Alexa web page or app. Test it out by asking Alexa to control your TiVo and watch the magic happen!
+16. The skill should now be active on your Echo account (as a development skill in test mode). You can confirm this by looking at the "Your Skills" page on your Alexa web page or app. Test it out by asking Alexa to control your TiVo and watch the magic happen!
    ```
    Alexa, tell TiVo to pause
    Alexa, tell TiVo to replay
