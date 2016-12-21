@@ -7,6 +7,7 @@ Welcome to the TiVo Control Wiki!
 ### Known Issues
 * [#7](https://github.com/jradwan/alexa_tivo_control/issues/7): channel changing does not work on the TiVo Mini
 * [#8](https://github.com/jradwan/alexa_tivo_control/issues/8): macros may not work properly if launched while running an app (Netflix, Pandora, etc.)
+* [#9](https://github.com/jradwan/alexa_tivo_control/issues/9): launching Vevo is hit-and-miss
 
 ### Sample Commands
 
