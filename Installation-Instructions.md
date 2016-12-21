@@ -21,16 +21,16 @@
    
    If you've hidden unused Video Providers on your TiVo (under Settings & Messages > Settings > Channels > My Video Providers), set the corresponding entries in the file to 'false'. For example: 
    ```
-   "hbogo": false,
-   "amazon": true,
    "netflix": false,
+   "amazon": true,
+   "hbogo": false,
    "hulu": false,
    "youtube": true,
    "mlbtv": false,
    "plex": true,
    "vudu": true,
    "hsn": false,
-   "aol": false,
+   "alt": false,
    "flixfling": false,
    "toongoggles": false,
    "wwe": false,
@@ -38,11 +38,13 @@
    "yupptv": false,
    ```
 
-   Audio providers are normally not customizable on the TiVo so those settings should be left as 'true'. If for some reason a provider does *not* appear on your TiVo, you can set the corresponding entry to 'false'.
+   Audio providers are currently not customizable on the TiVo so those settings should be left as 'true'. If for some reason a provider does *not* appear on your TiVo, you can set the corresponding entry to 'false'.
    ```  
+   "iheartradio": true,
    "pandora": true,
+   "plex_m": true,
    "spotify": false,
-   "iheartradio": true
+   "vevo": true
    ```
 
    These settings are used to dynamically generate remote key-presses for menu navigation so incorrect settings could cause unexpected navigation.
