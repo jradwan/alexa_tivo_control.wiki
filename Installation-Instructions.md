@@ -1,20 +1,44 @@
----
-##Linux Install#
-1. Install [nvm](https://github.com/creationix/nvm):
+1. Install Node Version Manager.
+
+   _Linux:_ [nvm](https://github.com/creationix/nvm)
    ```
    sudo curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.32.1/install.sh | bash
    ```
 
-2. Install [Node.js](https://nodejs.org/en/blog/release/v0.10.36/):
+   _Windows:_ [nvm-windows](https://github.com/coreybutler/nvm-windows/wiki)
+
+   Download and run [the installer](https://github.com/coreybutler/nvm-windows/releases/download/1.1.1/nvm-setup.zip), accepting the defaults. It will end up under C:\Users\\_&lt;username&gt;_\AppData\Roaming\nvm with a symlink under C:\Program Files\nodejs.
+
+2. Install [Node.js](https://nodejs.org/en/blog/release/v0.10.36/).
+
+   _Linux:_
    ```
    nvm install v0.10.36
    nvm alias default v0.10.36
    ```
 
-3. Install [alexa-app-server](https://www.npmjs.com/package/alexa-app-server) (these instructions assume /usr/local and refer to /usr/local/alexa-app-server as $ALEXA_HOME):
+   _Windows:_
+   ```
+   nvm install v0.10.36
+   nvm use 0.10.36
+   ```
+
+3. Install [alexa-app-server](https://www.npmjs.com/package/alexa-app-server).
+
+   _Linux:_
+
+   (these instructions assume /usr/local and refer to /usr/local/alexa-app-server as $ALEXA_HOME):
    ```
    cd /usr/local
    git clone https://github.com/matt-kruse/alexa-app-server.git
+   ```
+
+   _Windows:_
+
+   (these instructions refer to C:\Program Files\nodejs\node_modules\alexa-app-server as $ALEXA_HOME):
+   ```
+   cd C:\Program Files\nodejs
+   npm install alexa-app-server
    ```
 
 4. Make any changes to $ALEXA_HOME/examples/server.js to reflect your environment (like the listening port). Refer to the [documentation](https://www.npmjs.com/package/alexa-app-server) for the available settings. You can also comment out (or delete) the .preRequest and .postRequest lines. Here's a sample of what my server.js looks like:
@@ -25,27 +49,41 @@
    } );
    ```
 
-5. Clone this repository into your alexa-app-server apps directory:
+5. Install alexa-tivo-control.
+
+   Either clone this repository into your alexa-app-server apps directory:
    ```
    cd $ALEXA_HOME/examples/apps
    git clone https://github.com/jradwan/alexa_tivo_control.git
    ```
 
-6. Install any missing dependencies (telnet-client, log-timestamp, etc.). This will create a node_modules directory with the prerequisite modules:
+   or download the current code as a [ZIP file](https://github.com/jradwan/alexa_tivo_control/archive/master.zip) and extract it into your alexa-app-server apps directory. 
+
+   Either way, you should now have a alexa-tivo-control subdirectory under $ALEXA_HOME/examples/apps.
+
+6. Install any missing dependencies (telnet-client, log-timestamp, etc.). This will create a node_modules directory under $ALEXA_HOME/examples/apps/alexa-tivo-control with the prerequisite modules:
+
    ```
    cd $ALEXA_HOME/examples/apps/alexa_tivo_control
    npm install
    ```
 
 7. Copy $ALEXA_HOME/examples/apps/alex_tivo_control/config_example.json to config.json:
+
+   _Linux:_
    ```
    cp config_example.json config.json
    ```
 
-   Edit the config.json file and make the following changes:
+   _Windows:_
    ```
-   tivoIP: enter the IP address of the TiVo to control
-   tivoMini: set to 'true' if controlling a TiVo Mini
+   copy config_example.json config.json
+   ```
+
+   Edit this new config.json file and make the following changes:
+   ```
+   tivoIP: enter the IP address of the default TiVo to control (in double quotes)
+   tivoMini: set this to true if the default TiVo is a Mini
    ```
    
    If you've hidden unused Video Providers on your TiVo (under Settings & Messages > Settings > Channels > My Video Providers), set the corresponding entries in the file to 'false'. For example: 
@@ -96,11 +134,11 @@
    [2016-12-21T19:34:09.290Z] Listening on HTTP port 8196
    ```
 
-   _Tip:_ check out [this init script](https://github.com/chovy/node-startup/blob/master/init.d/node-app) if you want to have your alexa-app-server start automatically, run in the background, and log the console output to a file.
+   _Linux Tip:_ check out [this init script](https://github.com/chovy/node-startup/blob/master/init.d/node-app) if you want to have your alexa-app-server start automatically, run in the background, and log the console output to a file.
 
-   _Tip #2:_ you can delete the helloworld and guessinggame directories (under $ALEXA_HOME/examples/apps) if you don't want those skills to run on your alexa-app-server.
+   _General Tip #1:_ you can delete the helloworld and guessinggame directories (under $ALEXA_HOME/examples/apps) if you don't want those skills to run on your alexa-app-server.
 
-   _Tip #3:_ you may also want to edit/customize the index.html file in the $ALEXA_HOME/examples/public_html folder.
+   _General Tip #2:_ you may also want to edit/customize the index.html file in the $ALEXA_HOME/examples/public_html folder.
 
 9. Enable the network remote control on your TiVo (under Settings & Messages > Remote, CableCARD, & Devices > Network Remote Control. Your TiVo's IP address must be accessible (via telnet on the same local network) from the machine running alexa-app-server.
 
@@ -110,14 +148,14 @@
    
    For example: select "Pause" from the dropdown and click "Send Request." If your configuration is correct and working, your TiVo should pause. Select "Play" then "Send Request" and playback should resume. The console log will show debugging information:
    ```
-   QueuedCommands: PAUSE
-   Connection Created
-   RECEIVED: CH_STATUS 1287 LOCAL
-   Sending Prefixed Command: IRCODE PAUSE
-   QueuedCommands: PLAY
-   Connection Created
-   RECEIVED: CH_STATUS 1287 LOCAL
-   Sending Prefixed Command: IRCODE PLAY
+   [2016-12-21T19:36:00.238Z] QueuedCommands: PAUSE
+   [2016-12-21T19:36:00.246Z] Connection Created
+   [2016-12-21T19:36:00.265Z] RECEIVED: CH_STATUS 1010 LOCAL
+   [2016-12-21T19:36:00.579Z] Sending Prefixed Command: IRCODE PAUSE
+   [2016-12-21T19:36:05.864Z] QueuedCommands: PLAY
+   [2016-12-21T19:36:05.871Z] Connection Created
+   [2016-12-21T19:36:05.882Z] RECEIVED: CH_STATUS 1010 LOCAL
+   [2016-12-21T19:36:06.188Z] Sending Prefixed Command: IRCODE PLAY
    ```
 
    You can test the other intents (such as launching the video/audio providers) on this page to confirm your configuration settings.
