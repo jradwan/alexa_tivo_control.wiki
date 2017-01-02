@@ -57,9 +57,9 @@
    git clone https://github.com/jradwan/alexa_tivo_control.git
    ```
 
-   or download the current code as a [ZIP file](https://github.com/jradwan/alexa_tivo_control/archive/master.zip) and extract it into your alexa-app-server apps directory. 
+   or download the current release as a [ZIP file](https://github.com/jradwan/alexa_tivo_control/releases/) and extract it into your alexa-app-server apps directory. 
 
-   Either way, you should now have a alexa-tivo-control subdirectory under $ALEXA_HOME/examples/apps.
+   Either way, you should now have a subdirectory under $ALEXA_HOME/examples/apps containing the skill source code.
 
 6. Install any missing dependencies (telnet-client, log-timestamp, etc.). This will create a node_modules directory under $ALEXA_HOME/examples/apps/alexa-tivo-control with the prerequisite modules:
 
