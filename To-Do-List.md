@@ -4,5 +4,3 @@
 **Lower Priority Enhancement Ideas**
 * launch recordings by name? (i.e., "Alexa, tell TiVo to play 12 Monkeys")
 
-**Not Sure How to Do / More Research Required**
-* implement [alexa-verifier](https://www.npmjs.com/package/alexa-verifier)
