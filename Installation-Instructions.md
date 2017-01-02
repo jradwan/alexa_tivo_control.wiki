@@ -117,6 +117,8 @@
 
    These settings are used to dynamically generate remote key-presses for menu navigation so incorrect settings could cause unexpected navigation.
 
+   _Note:_ if you want to control more than one TiVo box, see the advanced setup instructions [here](https://github.com/jradwan/alexa_tivo_control/wiki/Multiple-TiVo-Configuration).
+
 8. Start the alexa-app-server:
    ```
    cd $ALEXA_HOME/examples
@@ -162,7 +164,7 @@ Loading apps from: apps
 
    You can test the other intents (such as launching the video/audio providers) on this page to confirm your configuration settings.
    
-11. In order to link TiVo Control to your Amazon Echo, you'll need an [Amazon Developer](https://developer.amazon.com/home.html) account and your alexa-app-server _must_ be available over the public internet via SSL (HTTPS). In the Alexa Skills Kit area of the developer console, click "Add a New Skill." Name your skill (ex. TiVo Control) and set an invocation name (ex. tivo).
+11. In order to link TiVo Control to your Alexa device, you'll need an [Amazon Developer](https://developer.amazon.com/home.html) account and your alexa-app-server _must_ be available over the public internet via SSL (HTTPS). In the Alexa Skills Kit area of the developer console, click "Add a New Skill." Name your skill (ex. TiVo Control) and set an invocation name (ex. tivo).
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill01.png]]   
    
@@ -180,7 +182,7 @@ Loading apps from: apps
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill04.png]]
    
-16. The skill should now be active on your Echo account (as a development skill in test mode). You can confirm this by looking at the "Your Skills" page on your Alexa web page or app. Test it out by asking Alexa to control your TiVo and watch the magic happen!
+16. The skill should now be active on your developer account (as a skill in test mode). You can confirm this by looking at the "Your Skills" page on your Alexa web page or app. Test it out by asking Alexa to control your TiVo and watch the magic happen!
    ```
    Alexa, tell TiVo to pause
    Alexa, tell TiVo to replay
@@ -188,7 +190,7 @@ Loading apps from: apps
    Alexa, ask TiVo to go to My Shows
    Alexa, ask TiVo to turn on captions
    Alexa, tell TiVo to launch YouTube
-   Alexa, tell TiVo to control Family Room
+   Alexa, tell TiVo to control <box name>
    Alexa, tell TiVo to list my boxes
    Alexa, ask TiVo to list my providers
    ```
