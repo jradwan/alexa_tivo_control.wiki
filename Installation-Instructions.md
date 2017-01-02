@@ -82,8 +82,9 @@
 
    Edit this new config.json file and make the following changes:
    ```
-   tivoIP: enter the IP address of the default TiVo to control (in double quotes)
-   tivoMini: set this to true if the default TiVo is a Mini
+   "name": replace <box name> with the name of your TiVo box (ex. "Family Room" or "Man Cave", in double quotes)
+   "address": replace <IP address> with the IP address of the TiVo (also in double quotes)
+   "mini": set this to true if the TiVo is a Mini (no double quotes)
    ```
    
    If you've hidden unused Video Providers on your TiVo (under Settings & Messages > Settings > Channels > My Video Providers), set the corresponding entries in the file to 'false'. For example: 
@@ -124,14 +125,15 @@
 
    You should see the TiVo Control app registered as an endpoint in the console log:
    ```
-   Serving static content from: public_html
-   Loading server-side modules from: server
-      Loaded /usr/local/alexa-app-server/examples/server/login.js
-   Loading apps from: apps
-   [2016-12-21T19:34:09.285Z]    Loaded app [alexa_tivo_control] at endpoint: /alexa/tivo_control
-   [2016-12-21T19:34:09.287Z]    Loaded app [hello_world] at endpoint: /alexa/helloworld
-   [2016-12-21T19:34:09.288Z]    Loaded app [number_guessing_game] at endpoint: /alexa/guessinggame
-   [2016-12-21T19:34:09.290Z] Listening on HTTP port 8196
+Serving static content from: public_html
+Loading server-side modules from: server
+   Loaded /usr/local/alexa-app-server/examples/server/login.js
+Loading apps from: apps
+[2017-01-02T02:31:49.732Z] Now controlling: Office (192.168.1.73).
+[2017-01-02T02:31:49.733Z]    Loaded app [alexa_tivo_control] at endpoint: /tivo_control
+[2017-01-02T02:31:49.735Z]    Loaded app [hello_world] at endpoint: /helloworld
+[2017-01-02T02:31:49.736Z]    Loaded app [number_guessing_game] at endpoint: /guessinggame
+[2017-01-02T02:31:49.738Z] Listening on HTTP port 8196
    ```
 
    _Linux Tip:_ check out [this init script](https://github.com/chovy/node-startup/blob/master/init.d/node-app) if you want to have your alexa-app-server start automatically, run in the background, and log the console output to a file.
@@ -164,7 +166,7 @@
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill01.png]]   
    
-12. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the Alexa Tester page (see step 6).
+12. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the Alexa Tester page (see step 10).
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill02.png]]
 
@@ -172,7 +174,7 @@
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill03.png]]
 
-14. Save the skill. Copy the "Application Id" from the "Skill Information Page" into the alexaAppId attribute in the config.json file (from step 3 above) and restart your alexa-app-server.
+14. Save the skill. Copy the "Application Id" from the "Skill Information Page" into the alexaAppId attribute in the config.json file (from step 7 above) and restart your alexa-app-server.
 
 15. On the Test page, enter a sample utterance (ex. pause) and click "Ask TiVo Control." If your setup is correct, the Alexa skill on the Amazon servers will send a JSON request to your endpoint and a response should be received.
 
@@ -186,5 +188,7 @@
    Alexa, ask TiVo to go to My Shows
    Alexa, ask TiVo to turn on captions
    Alexa, tell TiVo to launch YouTube
+   Alexa, tell TiVo to control Family Room
+   Alexa, tell TiVo to list my boxes
    Alexa, ask TiVo to list my providers
    ```
