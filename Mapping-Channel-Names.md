@@ -1,0 +1,1 @@
+placeholder ... need to write up a description of the channels.json file and how it works for channel changing by name with voice control
