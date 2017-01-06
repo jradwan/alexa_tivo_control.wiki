@@ -68,16 +68,16 @@
    npm install
    ```
 
-7. Copy $ALEXA_HOME/examples/apps/alex_tivo_control/config_example.json to config.json:
+7. Copy $ALEXA_HOME/examples/apps/alexa_tivo_control/example_config.json to config.json:
 
    _Linux:_
    ```
-   cp config_example.json config.json
+   cp example_config.json config.json
    ```
 
    _Windows:_
    ```
-   copy config_example.json config.json
+   copy example_config.json config.json
    ```
 
    Edit this new config.json file and make the following changes:
@@ -119,7 +119,21 @@
 
    _Note:_ if you want to control more than one TiVo box, see the advanced setup instructions [here](https://github.com/jradwan/alexa_tivo_control/wiki/Multiple-TiVo-Configuration).
 
-8. Start the alexa-app-server:
+8. Copy $ALEXA_HOME/examples/apps/alexa_tivo_control/example_channels.json to channels.json:
+
+   _Linux:_
+   ```
+   cp example_channels.json channels.json
+   ```
+
+   _Windows:_
+   ```
+   copy example_channels.json channels.json
+   ```
+
+   Edit this new channels.json file and make the appropriate changes (if desired) as documented [here](https://github.com/jradwan/alexa_tivo_control/wiki/Mapping-Channel-Names).
+
+9. Start the alexa-app-server:
    ```
    cd $ALEXA_HOME/examples
    node server.js
@@ -144,9 +158,9 @@ Loading apps from: apps
 
    _General Tip #2:_ you may also want to edit/customize the index.html file in the $ALEXA_HOME/examples/public_html folder.
 
-9. Enable the network remote control on your TiVo (under Settings & Messages > Remote, CableCARD, & Devices > Network Remote Control. Your TiVo's IP address must be accessible (via telnet on the same local network) from the machine running alexa-app-server.
+10. Enable the network remote control on your TiVo (under Settings & Messages > Remote, CableCARD, & Devices > Network Remote Control. Your TiVo's IP address must be accessible (via telnet on the same local network) from the machine running alexa-app-server.
 
-10. In a browser, open the TiVo Control endpoint on your alexa-app-server (ex., http://localhost:8196/alexa/tivo_control) and you should see the Alexa Tester page. Here you can set the "Type" field to "IntentRequest", choose an "Intent" (i.e., action) from the dropdown menu, and click "Send Request" to trigger the intent.
+11. In a browser, open the TiVo Control endpoint on your alexa-app-server (ex., http://localhost:8196/alexa/tivo_control) and you should see the Alexa Tester page. Here you can set the "Type" field to "IntentRequest", choose an "Intent" (i.e., action) from the dropdown menu, and click "Send Request" to trigger the intent.
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-tester.png]]
    
@@ -164,25 +178,25 @@ Loading apps from: apps
 
    You can test the other intents (such as launching the video/audio providers) on this page to confirm your configuration settings.
    
-11. In order to link TiVo Control to your Alexa device, you'll need an [Amazon Developer](https://developer.amazon.com/home.html) account and your alexa-app-server _must_ be available over the public internet via SSL (HTTPS). In the Alexa Skills Kit area of the developer console, click "Add a New Skill." Name your skill (ex. TiVo Control) and set an invocation name (ex. tivo).
+12. In order to link TiVo Control to your Alexa device, you'll need an [Amazon Developer](https://developer.amazon.com/home.html) account and your alexa-app-server _must_ be available over the public internet via SSL (HTTPS). In the Alexa Skills Kit area of the developer console, click "Add a New Skill." Name your skill (ex. TiVo Control) and set an invocation name (ex. tivo).
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill01.png]]   
    
-12. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the Alexa Tester page (see step 10).
+13. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the Alexa Tester page (see step 11).
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill02.png]]
 
-13. On the Configuration page, select HTTPS for the "Endpoint" and fill in the URL of your alexa-app-server and TiVo Control endpoint. Remember the URL _must_ be accessible via HTTPS over the public internet (setting up that configuration is outside the scope of this document).
+14. On the Configuration page, select HTTPS for the "Endpoint" and fill in the URL of your alexa-app-server and TiVo Control endpoint. Remember the URL _must_ be accessible via HTTPS over the public internet (setting up that configuration is outside the scope of this document).
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill03.png]]
 
-14. Save the skill. Copy the "Application Id" from the "Skill Information Page" into the alexaAppId attribute in the config.json file (from step 7 above) and restart your alexa-app-server.
+15. Save the skill. Copy the "Application Id" from the "Skill Information Page" into the alexaAppId attribute in the config.json file (from step 7 above) and restart your alexa-app-server.
 
-15. On the Test page, enter a sample utterance (ex. pause) and click "Ask TiVo Control." If your setup is correct, the Alexa skill on the Amazon servers will send a JSON request to your endpoint and a response should be received.
+16. On the Test page, enter a sample utterance (ex. pause) and click "Ask TiVo Control." If your setup is correct, the Alexa skill on the Amazon servers will send a JSON request to your endpoint and a response should be received.
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill04.png]]
    
-16. The skill should now be active on your developer account (as a skill in test mode). You can confirm this by looking at the "Your Skills" page on your Alexa web page or app. Test it out by asking Alexa to control your TiVo and watch the magic happen!
+17. The skill should now be active on your developer account (as a skill in test mode). You can confirm this by looking at the "Your Skills" page on your Alexa web page or app. Test it out by asking Alexa to control your TiVo and watch the magic happen!
    ```
    Alexa, tell TiVo to pause
    Alexa, tell TiVo to replay
