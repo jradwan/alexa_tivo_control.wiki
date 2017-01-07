@@ -23,7 +23,7 @@
    nvm use 0.10.36
    ```
 
-3. Install [alexa-app-server](https://www.npmjs.com/package/alexa-app-server).
+3. Install [alexa-app-server](https://github.com/matt-kruse/alexa-app-server).
 
    _Linux:_
 
