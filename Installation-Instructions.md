@@ -182,9 +182,15 @@ Loading apps from: apps
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill01.png]]   
    
-13. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the Alexa Tester page (see step 11).
+13. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the corresponding fields on the Alexa Tester page (see step 11).
 
    [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill02.png]]
+
+   Next click "Add Slot Type" and enter 'TIVOCOMMAND_SLOT' as the Type. In the Values field, paste in the contents of the [TIVOCOMMAND_SLOT.txt](https://github.com/jradwan/alexa_tivo_control/blob/master/docs/TIVOCOMMAND_SLOT.txt) file:
+
+   [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill05.png]]
+
+  Save the interaction model and click Next to move on to the next page.
 
 14. On the Configuration page, select HTTPS for the "Endpoint" and fill in the URL of your alexa-app-server and TiVo Control endpoint. Remember the URL _must_ be accessible via HTTPS over the public internet (setting up that configuration is outside the scope of this document).
 
