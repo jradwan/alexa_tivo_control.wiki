@@ -31,3 +31,7 @@ After your channels.json file is set up properly, you can use the voice command 
 [2017-01-06T19:51:42.008Z] Request to put on channel: showtime
 [2017-01-06T19:51:42.008Z] Undefined channel: showtime
 ```
+
+You can also say _"Alexa, ask TiVo to list my channels"_ to hear a list of the channel names you have set up in the channels.json file. This read-back list can be pretty long (you can cancel it with _"Alexa, stop"_), so a card will also be added to your Alexa app with the list:
+
+![Channels card](https://github.com/jradwan/alexa_tivo_control/blob/master/docs/card-channels.png)
