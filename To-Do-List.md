@@ -1,5 +1,5 @@
 **Features to Add**
-* EPIX video provider
+* EPIX video provider (issue #[17](https://github.com/jradwan/alexa_tivo_control/issues/17))
 
 **Lower Priority Enhancement Ideas**
 * launch recordings by name? (i.e., "Alexa, tell TiVo to play 12 Monkeys")
