@@ -10,5 +10,5 @@
 
 **Other**
 * update [YouTube demo video](https://youtu.be/Fmv2dMczgfY) showing new features
-* update channel mapping wiki page (with new genre feature)
+* update [channel mapping Wiki page](https://github.com/jradwan/alexa_tivo_control/wiki/Mapping-Channel-Names) (with new genre feature)
 
