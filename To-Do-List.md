@@ -9,6 +9,6 @@
 * use [RPC/Mind](http://developer.tivo.com/files/TiVoControlAPIDevGuide_2014-06-18.pdf) calls instead of remote macros (ala [kmttg](https://sourceforge.net/p/kmttg/wiki/remote_control/))?
 
 **Other**
-* updated YouTube video showing new features
+* updated [YouTube demo video](https://youtu.be/Fmv2dMczgfY) showing new features
 * update channel mapping wiki page (with new genre feature)
 
