@@ -1,8 +1,8 @@
 1. Install Node Version Manager.
 
-   _Linux:_ [nvm](https://github.com/creationix/nvm)
+   _Linux/Mac:_ [nvm](https://github.com/creationix/nvm)
    ```
-   sudo curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.32.1/install.sh | bash
+   sudo curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.0/install.sh | bash
    ```
 
    _Windows:_ [nvm-windows](https://github.com/coreybutler/nvm-windows/wiki)
@@ -11,7 +11,7 @@
 
 2. Install [Node.js](https://nodejs.org/en/blog/release/v0.10.36/).
 
-   _Linux:_
+   _Linux/Mac:_
    ```
    nvm install v0.10.36
    nvm alias default v0.10.36
@@ -25,7 +25,7 @@
 
 3. Install [alexa-app-server](https://github.com/matt-kruse/alexa-app-server).
 
-   _Linux:_
+   _Linux/Mac:_
 
    (these instructions assume /usr/local and refer to /usr/local/alexa-app-server as $ALEXA_HOME):
    ```
@@ -121,7 +121,7 @@
 
 8. Copy $ALEXA_HOME/examples/apps/alexa_tivo_control/example_channels.json to channels.json:
 
-   _Linux:_
+   _Linux/Mac:_
    ```
    cp example_channels.json channels.json
    ```
