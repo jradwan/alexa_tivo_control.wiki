@@ -1,5 +1,5 @@
 **Features to Add**
-* EPIX video provider (issue #[17](https://github.com/jradwan/alexa_tivo_control/issues/17))
+* 
 
 **Lower Priority Enhancement Ideas**
 * launch recordings by name? (i.e., "Alexa, tell TiVo to play 12 Monkeys")
@@ -11,4 +11,5 @@
 **Other**
 * update [YouTube demo video](https://youtu.be/Fmv2dMczgfY) showing new features
 * update [channel mapping Wiki page](https://github.com/jradwan/alexa_tivo_control/wiki/Mapping-Channel-Names) with new genre feature
+* confirm order of video providers (seeing Netflix/HBOGo/Amazon on one box, Amazon/Netflix/HBOGO on another?)
 
