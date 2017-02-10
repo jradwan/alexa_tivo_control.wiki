@@ -43,7 +43,7 @@
 
 4. Make any changes to $ALEXA_HOME/examples/server.js to reflect your environment (like the listening port). Refer to the [documentation](https://www.npmjs.com/package/alexa-app-server) for the available settings. You can also comment out (or delete) the .preRequest and .postRequest lines. Here's a sample of what my server.js looks like:
    ```
-   var AlexaAppServer = require("./index.js");
+   var AlexaAppServer = require("../index.js");
    AlexaAppServer.start( {
         port:8196
    } );
