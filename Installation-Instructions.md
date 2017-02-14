@@ -9,18 +9,18 @@
 
    Download and run [the installer](https://github.com/coreybutler/nvm-windows/releases/download/1.1.1/nvm-setup.zip), accepting the defaults. It will end up under C:\Users\\_&lt;username&gt;_\AppData\Roaming\nvm with a symlink under C:\Program Files\nodejs.
 
-2. Install [Node.js](https://nodejs.org/en/blog/release/v0.10.36/).
+2. Install [Node.js](https://nodejs.org/en/blog/release/v6.9.5/).
 
    _Linux/Mac:_
    ```
-   nvm install v0.10.36
-   nvm alias default v0.10.36
+   nvm install v6.9.5
+   nvm alias default v6.9.5
    ```
 
    _Windows:_
    ```
-   nvm install v0.10.36
-   nvm use 0.10.36
+   nvm install v6.9.5
+   nvm use 6.9.5
    ```
 
 3. Install [alexa-app-server](https://github.com/matt-kruse/alexa-app-server).
