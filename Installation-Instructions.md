@@ -220,6 +220,8 @@ Loading apps from: apps
    Alexa, ask TiVo to list my providers
    ```
 
+   If you don't have a physical Alexa-enabled device (like an Echo, Dot, or Tap), check out [echosim.io](https://echosim.io), the Alexa Skill Testing Tool that simulates an Echo in your browser.
+
 18. (optional) Having your alexa-app-server available to the public internet means anyone could theoretically control your TiVo through the Alexa Tester. Once you have confirmed the skill is working, both via the Tester and the Alexa Skills page, you should enable verification in alexa-app-server by adding the debug and verify lines shown below to your server.js file:
    ```
    var AlexaAppServer = require("../index.js");
