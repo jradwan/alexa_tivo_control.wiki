@@ -10,4 +10,5 @@
 **Other**
 * update [YouTube demo video](https://youtu.be/Fmv2dMczgfY) showing new features
 * confirm order of video providers (seeing Netflix/HBOGo/Amazon on one box, Amazon/Netflix/HBOGo on another?)
+* VEVO now appearing under video providers (and in different places, like the above)
 
