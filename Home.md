@@ -5,7 +5,7 @@ Welcome to the TiVo Control Wiki!
 [video on YouTube](https://youtu.be/Fmv2dMczgfY)
 
 ### Known Issues
-* [#8](https://github.com/jradwan/alexa_tivo_control/issues/8): macros may not work properly if launched while running an app (Netflix, Pandora, etc.)
+
 
 ### Sample Commands
 
