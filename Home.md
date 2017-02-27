@@ -5,7 +5,7 @@ Welcome to the TiVo Control Wiki!
 [video on YouTube](https://youtu.be/Fmv2dMczgfY)
 
 ### Known Issues
-
+* see [To Do List](https://github.com/jradwan/alexa_tivo_control/wiki/To-Do-List)
 
 ### Sample Commands
 
