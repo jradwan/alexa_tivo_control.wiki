@@ -167,89 +167,86 @@
 
 11. In a browser, open the TiVo Control endpoint on your alexa-app-server (ex., http://localhost:8080/alexa/tivo_control) and you should see the Alexa Tester page. Here you can set the "Type" field to "IntentRequest", choose an "Intent" (i.e., action) from the dropdown menu, and click "Send Request" to trigger the intent.
 
-   [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-tester.png]]
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-tester.png]]
    
-   For example: select "Pause" from the dropdown and click "Send Request." If your configuration is correct and working, your TiVo should pause. Select "Play" then "Send Request" and playback should resume. The console log will show debugging information:
-   ```
-   [2016-12-21T19:36:00.238Z] QueuedCommands: PAUSE
-   [2016-12-21T19:36:00.246Z] Connection Created
-   [2016-12-21T19:36:00.265Z] RECEIVED: CH_STATUS 1010 LOCAL
-   [2016-12-21T19:36:00.579Z] Sending Prefixed Command: IRCODE PAUSE
-   [2016-12-21T19:36:05.864Z] QueuedCommands: PLAY
-   [2016-12-21T19:36:05.871Z] Connection Created
-   [2016-12-21T19:36:05.882Z] RECEIVED: CH_STATUS 1010 LOCAL
-   [2016-12-21T19:36:06.188Z] Sending Prefixed Command: IRCODE PLAY
-   ```
-
-   You can test the other intents (such as launching the video/audio providers) on this page to confirm your configuration settings.
+      For example: select "Pause" from the dropdown and click "Send Request." If your configuration is correct and working, your TiVo should pause. Select "Play" then "Send Request" and playback should resume. The console log will show debugging information:
+      ```
+      [2016-12-21T19:36:00.238Z] QueuedCommands: PAUSE
+      [2016-12-21T19:36:00.246Z] Connection Created
+      [2016-12-21T19:36:00.265Z] RECEIVED: CH_STATUS 1010 LOCAL
+      [2016-12-21T19:36:00.579Z] Sending Prefixed Command: IRCODE PAUSE
+      [2016-12-21T19:36:05.864Z] QueuedCommands: PLAY
+      [2016-12-21T19:36:05.871Z] Connection Created
+      [2016-12-21T19:36:05.882Z] RECEIVED: CH_STATUS 1010 LOCAL
+      [2016-12-21T19:36:06.188Z] Sending Prefixed Command: IRCODE PLAY
+      ```
+      You can test the other intents (such as launching the video/audio providers) on this page to confirm your configuration settings.
    
 12. In order to link TiVo Control to your Alexa device, you'll need an [Amazon Developer](https://developer.amazon.com/home.html) account and your alexa-app-server _must_ be available over the public internet via SSL (HTTPS). In the Alexa Skills Kit area of the developer console, click "Add a New Skill." Name your skill (ex. TiVo Control) and set an invocation name (ex. tivo).
 
-   [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill01.png]]   
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill01.png]]   
    
 13. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the corresponding fields on the Alexa Tester page (see step 11).
 
-   [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill02.png]]
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill02.png]]
 
-   Next click "Add Slot Type" and enter 'TIVOCOMMAND_SLOT' as the Type. In the Values field, paste in the contents of the [TIVOCOMMAND_SLOT.txt](https://github.com/jradwan/alexa_tivo_control/blob/master/docs/TIVOCOMMAND_SLOT.txt) file:
+      Next click "Add Slot Type" and enter 'TIVOCOMMAND_SLOT' as the Type. In the Values field, paste in the contents of the [TIVOCOMMAND_SLOT.txt](https://github.com/jradwan/alexa_tivo_control/blob/master/docs/TIVOCOMMAND_SLOT.txt) file:
 
-   [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill05.png]]
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill05.png]]
 
-  Save the interaction model and click Next to move on to the next page.
+     Save the interaction model and click Next to move on to the next page.
 
 14. On the Configuration page, select HTTPS for the "Endpoint" and fill in the URL of your alexa-app-server and TiVo Control endpoint. Remember the URL _must_ be accessible via HTTPS over the public internet (setting up that configuration is outside the scope of this document).
 
-   [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill03.png]]
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill03.png]]
 
 15. Save the skill. Copy the "Application Id" from the "Skill Information Page" into the alexaAppId attribute in the config.json file (from step 7 above) and restart your alexa-app-server.
 
 16. On the Test page, enter a sample utterance (ex. pause) and click "Ask TiVo Control." If your setup is correct, the Alexa skill on the Amazon servers will send a JSON request to your endpoint and a response should be received.
 
-   [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill04.png]]
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill04.png]]
    
 17. The skill should now be active on your developer account (as a skill in test mode). You can confirm this by looking at the "Your Skills" page on your Alexa web page or app. Test it out by asking Alexa to control your TiVo and watch the magic happen!
-   ```
-   Alexa, tell TiVo to pause
-   Alexa, tell TiVo to replay
-   Alexa, ask TiVo to go to channel one oh oh nine
-   Alexa, ask TiVo to go to My Shows
-   Alexa, ask TiVo to turn on captions
-   Alexa, tell TiVo to launch YouTube
-   Alexa, tell TiVo to control <box name>
-   Alexa, tell TiVo to list my boxes
-   Alexa, ask TiVo to list my providers
-   ```
+      ```
+      Alexa, tell TiVo to pause
+      Alexa, tell TiVo to replay
+      Alexa, ask TiVo to go to channel one oh oh nine
+      Alexa, ask TiVo to go to My Shows
+      Alexa, ask TiVo to turn on captions
+      Alexa, tell TiVo to launch YouTube
+      Alexa, tell TiVo to control <box name>
+      Alexa, tell TiVo to list my boxes
+      Alexa, ask TiVo to list my providers
+      ```
 
-   If you don't have a physical Alexa-enabled device (like an Echo, Dot, or Tap), check out [echosim.io](https://echosim.io), the Alexa Skill Testing Tool that simulates an Echo in your browser.
+      If you don't have a physical Alexa-enabled device (like an Echo, Dot, or Tap), check out [echosim.io](https://echosim.io), the Alexa Skill Testing Tool that simulates an Echo in your browser.
 
 18. (optional) Having your alexa-app-server available to the public internet means anyone could theoretically control your TiVo through the Alexa Tester. Once you have confirmed the skill is working, both via the Tester and the Alexa Skills page, you should enable verification in alexa-app-server by adding the debug and verify lines shown below to your server.js file:
-   ```
-   var AlexaAppServer = require("../index.js");
+      ```
+      var AlexaAppServer = require("../index.js");
 
-   AlexaAppServer.start({
-      server_root: __dirname,
-      app_root: "alexa",
-      port: 8080,
-      debug: false,
-      verify: true
-   });
-   ```   
+      AlexaAppServer.start({
+         server_root: __dirname,
+         app_root: "alexa",
+         port: 8080,
+         debug: false,
+         verify: true
+      });
+      ```   
 
-   This will enable the [alexa-verifier-middleware](https://github.com/alexa-js/alexa-verifier-middleware) which will verify that any HTTP requests sent to the skill are coming from Amazon. This also disables the Alexa Tester so if you attempt to access your endpoint from a browser once enabling verification, you'll see this:
-   ```
-   {"status":"failure","reason":"The signaturecertchainurl HTTP request header is invalid!"}
-   ```
+      This will enable the [alexa-verifier-middleware](https://github.com/alexa-js/alexa-verifier-middleware) which will verify that any HTTP requests sent to the skill are coming from Amazon. This also disables the Alexa Tester so if you attempt to access your endpoint from a browser once enabling verification, you'll see this:
+      ```
+      {"status":"failure","reason":"The signaturecertchainurl HTTP request header is invalid!"}
+      ```
+      You can turn the tester back on when needed by temporarily commenting out the debug and verify lines in server.js:
+      ```
+      var AlexaAppServer = require("../index.js");
 
-   You can turn the tester back on when needed by temporarily commenting out the debug and verify lines in server.js:
-   ```
-   var AlexaAppServer = require("../index.js");
-
-   AlexaAppServer.start({
-      server_root: __dirname,
-      app_root: "alexa",
-      port: 8080,
-      //debug: false,
-      //verify: true
-   });
-   ```   
-
+      AlexaAppServer.start({
+         server_root: __dirname,
+         app_root: "alexa",
+         port: 8080,
+         //debug: false,
+         //verify: true
+      });
+      ```   
