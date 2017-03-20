@@ -146,15 +146,15 @@
 
    You should see the TiVo Control app registered as an endpoint in the console log:
    ```
-Serving static content from: public_html
-Loading server-side modules from: server
+   Serving static content from: public_html
+   Loading server-side modules from: server
    Loaded /usr/local/alexa-app-server/examples/server/login.js
-Loading apps from: apps
-[2017-01-02T02:31:49.732Z] Now controlling: Office (192.168.1.73).
-[2017-01-02T02:31:49.733Z]    Loaded app [alexa_tivo_control] at endpoint: /alexa/tivo_control
-[2017-01-02T02:31:49.735Z]    Loaded app [hello_world] at endpoint: /alexa/helloworld
-[2017-01-02T02:31:49.736Z]    Loaded app [number_guessing_game] at endpoint: /alexa/guessinggame
-[2017-01-02T02:31:49.738Z] Listening on HTTP port 8080
+   Loading apps from: apps
+   [2017-01-02T02:31:49.732Z] Now controlling: Office (192.168.1.73).
+   [2017-01-02T02:31:49.733Z]    Loaded app [alexa_tivo_control] at endpoint: /alexa/tivo_control
+   [2017-01-02T02:31:49.735Z]    Loaded app [hello_world] at endpoint: /alexa/helloworld
+   [2017-01-02T02:31:49.736Z]    Loaded app [number_guessing_game] at endpoint: /alexa/guessinggame
+   [2017-01-02T02:31:49.738Z] Listening on HTTP port 8080
    ```
 
    _Linux Tip:_ check out [this init script](https://github.com/chovy/node-startup/blob/master/init.d/node-app) if you want to have your alexa-app-server start automatically, run in the background, and log the console output to a file.
