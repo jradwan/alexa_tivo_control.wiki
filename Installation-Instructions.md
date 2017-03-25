@@ -196,9 +196,13 @@
 
      Save the interaction model and click Next to move on to the next page.
 
-14. On the Configuration page, select HTTPS for the "Endpoint" and fill in the URL of your alexa-app-server and TiVo Control endpoint. Remember the URL _must_ be accessible via HTTPS over the public internet (setting up that configuration is outside the scope of this document).
+14. On the Configuration page you have two Endpoint options for directing the skill to your alexa-app-server:
 
       [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill03.png]]
+
+      _HTTPS_ (recommended): requires an SSL certificate (self-signed, [letsencrypt](https://letsencrypt.org/), etc.). Fill in the URL of your alexa-app-server and TiVo Control endpoint (see screenshot above for an example). Remember the URL _must_ be accessible via HTTPS over the public internet (setting that up is outside the scope of this document).
+
+      _Lambda_: if you can't (or don't want to) use your own SSL/HTTPS setup, you can follow the instructions [here](https://community.home-assistant.io/t/aws-lambda-proxy-custom-alexa-skill-when-you-dont-have-https/5230) to create a Lambda function that will proxy HTTPS traffic from the skill to your alexa-app-server over plain HTTP, eliminating the need to get a certificate. See [here](https://github.com/jradwan/alexa_tivo_control/issues/14#issuecomment-280893207) for more details. 
 
 15. Save the skill. Copy the "Application Id" from the "Skill Information Page" into the alexaAppId attribute in the config.json file (from step 7 above) and restart your alexa-app-server.
 
@@ -250,3 +254,5 @@
          //verify: true
       });
       ```   
+
+      _Note_: If you chose to use the Lambda HTTPS proxy as your endpoint in step 14, you can't use the verifier.
