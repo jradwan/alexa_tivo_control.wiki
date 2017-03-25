@@ -23,7 +23,7 @@
    nvm use 6.9.5
    ```
 
-3. Install [alexa-app-server](https://github.com/matt-kruse/alexa-app-server) (currently works with 4.0).
+3. Install [alexa-app-server](https://github.com/matt-kruse/alexa-app-server) (currently works with 3.0.1).
 
    _Linux/Mac:_
 
