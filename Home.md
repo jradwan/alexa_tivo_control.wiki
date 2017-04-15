@@ -2,7 +2,8 @@ Welcome to the TiVo Control Wiki!
 
 ### Demo
 
-* [video on YouTube](https://youtu.be/Fmv2dMczgfY)
+* [video #1 on YouTube](https://youtu.be/Fmv2dMczgfY)
+* [video #2 on YouTube](https://youtu.be/UurlNvZ-OWM)
 
 ### Known Issues
 * see [To Do List](https://github.com/jradwan/alexa_tivo_control/wiki/To-Do-List)
