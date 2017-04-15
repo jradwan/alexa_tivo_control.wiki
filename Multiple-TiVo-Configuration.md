@@ -8,14 +8,18 @@ The [config.json](https://github.com/jradwan/alexa_tivo_control/blob/master/exam
       "address": "<IP address>",
       "port": 31339,
       "mini": false,
+      "netflix": true,
       "amazon": true,
       "hbogo": true,
+      "xfinityondemand": true,
       "hulu": true,
       "youtube": true,
       "mlbtv": true,
       "plex": true,
       "vudu": true,
+      "epix": true,
       "hsn": true,
+      "vevo": true,
       "alt": true,
       "flixfling": true,
       "toongoggles": true,
@@ -26,7 +30,7 @@ The [config.json](https://github.com/jradwan/alexa_tivo_control/blob/master/exam
       "pandora": true,
       "plex_m": true,
       "spotify": true,
-      "vevo": true
+      "vevo_m": true
     }
 ```
 
@@ -42,12 +46,15 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "netflix": false,
     "amazon": true,
     "hbogo": false,
+    "xfinityondemand": false,
     "hulu": false,
     "youtube": true,
     "mlbtv": false,
     "plex": true,
     "vudu": true,
+    "epix:" false,
     "hsn": false,
+    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -58,7 +65,7 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "pandora": true,
     "plex_m": true,
     "spotify": true,
-    "vevo": true
+    "vevo_m": true
   },
   {
     "name": "Family Room",
@@ -68,12 +75,15 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "netflix": false,
     "amazon": true,
     "hbogo": false,
+    "xfinityondemand": false,
     "hulu": false,
     "youtube": true,
     "mlbtv": false,
     "plex": true,
     "vudu": true,
+    "epix": false,
     "hsn": false,
+    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -84,7 +94,7 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "pandora": true,
     "plex_m": true,
     "spotify": true,
-    "vevo": true
+    "vevo_m": true
   },
   {
     "name": "Bedroom",
@@ -94,12 +104,15 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "netflix": false,
     "amazon": true,
     "hbogo": false,
+    "xfinityondemand": false,
     "hulu": false,
     "youtube": true,
     "mlbtv": false,
     "plex": true,
     "vudu": true,
+    "epix": false,
     "hsn": false,
+    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -110,7 +123,7 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "pandora": true,
     "plex_m": true,
     "spotify": true,
-    "vevo": true
+    "vevo_m": true
   },
   {
     "name": "Guest Room",
@@ -120,12 +133,15 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "netflix": false,
     "amazon": true,
     "hbogo": false,
+    "xfinityondemand": false,
     "hulu": false,
     "youtube": true,
     "mlbtv": false,
     "plex": true,
     "vudu": true,
+    "epix": false,
     "hsn": false,
+    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -136,7 +152,7 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "pandora": true,
     "plex_m": true,
     "spotify": true,
-    "vevo": true
+    "vevo_m": true
   }
   ]
 ```
@@ -154,12 +170,15 @@ Since each TiVo (element) in the array has its own set of video and audio provid
     "netflix": false,
     "amazon": true,
     "hbogo": false,
+    "xfinityondemand": false,
     "hulu": false,
     "youtube": true,
     "mlbtv": false,
     "plex": true,
     "vudu": true,
+    "epix": false,
     "hsn": false,
+    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -170,7 +189,7 @@ Since each TiVo (element) in the array has its own set of video and audio provid
     "pandora": true,
     "plex_m": true,
     "spotify": true,
-    "vevo": true
+    "vevo_m": true
   },
   {
     "name": "Bolt",
@@ -180,12 +199,15 @@ Since each TiVo (element) in the array has its own set of video and audio provid
     "netflix": false,
     "amazon": true,
     "hbogo": false,
+    "xfinityondemand": false,
     "hulu": false,
     "youtube": true,
     "mlbtv": false,
     "plex": true,
     "vudu": true,
+    "epix": false,
     "hsn": false,
+    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -196,7 +218,7 @@ Since each TiVo (element) in the array has its own set of video and audio provid
     "pandora": true,
     "plex_m": true,
     "spotify": true,
-    "vevo": true
+    "vevo_m": true
   }
   ]
 ```
