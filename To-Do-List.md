@@ -9,5 +9,5 @@
 * use [RPC/Mind](http://developer.tivo.com/files/TiVoControlAPIDevGuide_2014-06-18.pdf) calls instead of remote macros (ala [kmttg](https://sourceforge.net/p/kmttg/wiki/remote_control/))?
 
 **Other**
-* VEVO also appearing under video providers
+* treat Vevo as a video provider (issue #[27](https://github.com/jradwan/alexa_tivo_control/issues/27))
 
