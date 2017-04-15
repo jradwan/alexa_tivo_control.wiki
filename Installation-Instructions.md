@@ -103,6 +103,7 @@
    "plex": true,
    "vudu": true,
    "hsn": false,
+   "vevo": false,
    "alt": false,
    "flixfling": false,
    "toongoggles": false,
@@ -117,7 +118,7 @@
    "pandora": true,
    "plex_m": true,
    "spotify": false,
-   "vevo": true
+   "vevo_m": true
    ```
 
    These settings are used to dynamically generate remote key-presses for menu navigation so incorrect settings could cause unexpected navigation.
