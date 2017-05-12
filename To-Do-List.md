@@ -10,5 +10,5 @@
 * possible use of Lambda/SQS (issue #[29](https://github.com/jradwan/alexa_tivo_control/issues/29))
 
 **Other**
-* treat Vevo as a video provider (issue #[27](https://github.com/jradwan/alexa_tivo_control/issues/27))
+* empty
 
