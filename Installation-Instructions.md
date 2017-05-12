@@ -193,6 +193,8 @@
 
       [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill02.png]]
 
+      _Note:_ if you have not manually applied [this pull request](https://github.com/alexa-js/alexa-utterances/pull/24) to [alexa-utterances](https://github.com/alexa-js/alexa-utterances), you'll need to manually replace the + signs in the generated utterances to their corresponding curly braces (see issue #[24](https://github.com/jradwan/alexa_tivo_control/issues/24) for more details).
+
       Next click "Add Slot Type" and enter 'TIVOCOMMAND_SLOT' as the Type. In the Values field, paste in the contents of the [TIVOCOMMAND_SLOT.txt](https://github.com/jradwan/alexa_tivo_control/blob/master/docs/TIVOCOMMAND_SLOT.txt) file:
 
       [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill05.png]]
