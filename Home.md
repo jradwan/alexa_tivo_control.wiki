@@ -4,6 +4,7 @@ Welcome to the TiVo Control Wiki!
 
 * [original demo video](https://youtu.be/Fmv2dMczgfY)
 * [updated demo video (as of v0.4.0)](https://youtu.be/UurlNvZ-OWM)
+* [console log demo](https://youtu.be/tz493AOmLn0)
 
 ### Known Issues
 * see [To Do List](https://github.com/jradwan/alexa_tivo_control/wiki/To-Do-List)
