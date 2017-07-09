@@ -160,7 +160,7 @@
    [2017-01-02T02:31:49.738Z] Listening on HTTP port 8080
    ```
 
-   _Linux Tip:_ check out [this init script](https://github.com/chovy/node-startup/blob/master/init.d/node-app) if you want to have your alexa-app-server start automatically, run in the background, and log the console output to a file.
+   _Linux Tip:_ check out [this init script](https://github.com/chovy/node-startup/blob/master/init.d/node-app) if you want to have your alexa-app-server start automatically, run in the background, and log the console output to a file. If you're using systemd, look [here](https://github.com/jradwan/alexa_tivo_control/issues/34) for an example startup script.
 
    _General Tip #1:_ you can delete the helloworld and guessinggame directories (under $ALEXA_HOME/examples/apps) if you don't want those skills to run on your alexa-app-server.
 
