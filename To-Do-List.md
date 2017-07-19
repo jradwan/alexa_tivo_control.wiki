@@ -1,5 +1,5 @@
 **Features to Add**
-* user-defined command macros? (issue #[36](https://github.com/jradwan/alexa_tivo_control/issues/36))
+* user-defined command macros (issue #[38](https://github.com/jradwan/alexa_tivo_control/issues/38))
 
 **Lower Priority Enhancement Ideas**
 * re-design for upcoming "Hydra" interface? (issue #[26](https://github.com/jradwan/alexa_tivo_control/issues/26))
