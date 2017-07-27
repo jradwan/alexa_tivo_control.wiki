@@ -162,6 +162,8 @@
 
    _Linux Tip:_ check out [this init script](https://github.com/chovy/node-startup/blob/master/init.d/node-app) if you want to have your alexa-app-server start automatically, run in the background, and log the console output to a file. If you're using systemd, look [here](https://github.com/jradwan/alexa_tivo_control/issues/34) for an example startup script.
 
+   _Windows Tip:_ check out [the Non-Sucking Service Manager](http://nssm.cc/) for running the alexa-app-server as a service under Windows.
+
    _General Tip #1:_ you can delete the helloworld and guessinggame directories (under $ALEXA_HOME/examples/apps) if you don't want those skills to run on your alexa-app-server.
 
    _General Tip #2:_ you may also want to edit/customize the index.html file in the $ALEXA_HOME/examples/public_html folder.
