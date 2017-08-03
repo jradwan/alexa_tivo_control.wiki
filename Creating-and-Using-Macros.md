@@ -34,6 +34,17 @@ Refer to the [TIVOCOMMAND_SLOT.txt](https://github.com/jradwan/alexa_tivo_contro
 ]
 ```
 
+To "pause" a macro (i.e., wait for an app to launch before continuing), use the 'WAIT _x_' command, where _x_ is the number of seconds to wait. For example, this macro:
+
+```
+  {
+    "name": "SLEEP TEST",
+    "description": "test the sleep-pause feature",
+    "commands": "LIVETV,NUM1,NUM1,NUM4,NUM8,ENTER,WAIT 5,NUM1,NUM0,NUM0,NUM8,ENTER,WAIT 10,NUM1,NUM0,NUM1,NUM3,ENTER"
+  }
+```
+will drop to live TV and switch to channel 1148, wait 5 seconds and change to channel 1008, wait 10 seconds and finally change to channel 1013.
+
 To assist Alexa with the voice matching of your macro names, add a custom TIVOMACRO_SLOT slot to your skill's interaction model and add your macro names to it as values:
 
 [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-macro-slot.png]]
@@ -44,4 +55,4 @@ Some things to be aware of when using macros:
 
 - macros are not context-aware: the command sequence you define will be sent to the TiVo regardless of what state it is in and what screen is being displayed. For example, the sample "SEND PIN" macro sends four numeric key presses: 1 0 1 0. If the TiVo is at Live TV, this macro will end up changing the channel to 1010. If the parental control PIN prompt is displayed, the numbers will be entered in as the PIN. 
 - macros are meant to extend the skill's functionality, not replace it. You could theoretically write a macro sequence to launch Netflix (instead of using the _"Alexa, tell TiVo to launch Netflix"_ utterance) but really they are meant to automate non-standard areas of use. That being said, the current implementation is pretty flexible so feel free to experiment and let me know how it goes and what you come up with.
-- there is currently no way to add a pause in the middle of a macro or call a macro from another macro. These features may be added in the future.
+- there is currently no way to call a macro from another macro (this may be added in the future).
