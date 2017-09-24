@@ -21,4 +21,4 @@ Welcome to the TiVo Control Wiki!
 
 * _"Alexa, ask TiVo to list my apps"_ lists enabled apps on the current TiVo box and adds a card to the app:
 
- [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/card-providers.png]]
+ [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/card-apps.png]]
