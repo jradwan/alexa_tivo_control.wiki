@@ -8,6 +8,7 @@ The [config.json](https://github.com/jradwan/alexa_tivo_control/blob/master/exam
       "address": "<IP address>",
       "port": 31339,
       "mini": false,
+      "hydra": false,
       "netflix": true,
       "amazon": true,
       "hbogo": true,
@@ -26,52 +27,60 @@ The [config.json](https://github.com/jradwan/alexa_tivo_control/blob/master/exam
       "wwe": true,
       "yahoo": true,
       "yupptv": true,
+      "opera": true,
+      "ameba": true,
+      "tubi": true,
+      "ign": true,
+      "tastemade": true,
+      "baeble": true,
       "iheartradio": true,
-      "pandora": true,
-      "plex_m": true,
-      "spotify": true,
-      "vevo_m": true
+      "pandora": true
     }
 ```
 
 This allows you to define multiple TiVos in the file by adding more elements to the array. Just copy/paste the existing element and make the appropriate changes. Be sure to use a comma after the closing curly brace between each element (but you don't need one after the last curly brace before the closing bracket of the array). For example, here's what my config.json file looks like for my TiVo Bolt, Roamio Pro, and two Minis:
 
 ```
-  "tivos": [
+"tivos": [
   {
     "name": "Office",
     "address": "192.168.1.73",
     "port": 31339,
     "mini": false,
     "netflix": false,
+    "hydra": true,
     "amazon": true,
     "hbogo": false,
     "xfinityondemand": false,
-    "hulu": false,
+    "hulu": true,
     "youtube": true,
-    "mlbtv": false,
+    "mlbtv": true,
     "plex": true,
     "vudu": true,
-    "epix:" false,
-    "hsn": false,
-    "vevo": false,
-    "alt": false,
-    "flixfling": false,
-    "toongoggles": false,
-    "wwe": false,
-    "yahoo": false,
-    "yupptv": false,
+    "epix": true,
+    "hsn": true,
+    "vevo": true,
+    "alt": true,
+    "flixfling": true,
+    "toongoggles": true,
+    "wwe": true,
+    "yahoo": true,
+    "yupptv": true,
+    "opera": true,
+    "ameba": true,
+    "tubi": true,
+    "ign": true,
+    "tastemade": true,
+    "baeble": true,
     "iheartradio": true,
-    "pandora": true,
-    "plex_m": true,
-    "spotify": true,
-    "vevo_m": true
+    "pandora": true
   },
   {
     "name": "Family Room",
     "address": "192.168.1.72",
     "port": 31339,
     "mini": false,
+    "hydra": false,
     "netflix": false,
     "amazon": true,
     "hbogo": false,
@@ -90,17 +99,21 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "wwe": false,
     "yahoo": false,
     "yupptv": false,
+    "opera": false,
+    "ameba": false,
+    "tubi": false,
+    "ign": false,
+    "tastemade": false,
+    "baeble": false,
     "iheartradio": true,
-    "pandora": true,
-    "plex_m": true,
-    "spotify": true,
-    "vevo_m": true
+    "pandora": true
   },
   {
     "name": "Bedroom",
     "address": "192.168.1.77",
     "port": 31339,
     "mini": true,
+    "hydra": false,
     "netflix": false,
     "amazon": true,
     "hbogo": false,
@@ -119,17 +132,21 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "wwe": false,
     "yahoo": false,
     "yupptv": false,
+    "opera": false,
+    "ameba": false,
+    "tubi": false,
+    "ign": false,
+    "tastemade": false,
+    "baeble": false,
     "iheartradio": true,
-    "pandora": true,
-    "plex_m": true,
-    "spotify": true,
-    "vevo_m": true
+    "pandora": true
   },
   {
     "name": "Guest Room",
     "address": "192.168.1.74",
     "port": 31339,
     "mini": true,
+    "hydra": false,
     "netflix": false,
     "amazon": true,
     "hbogo": false,
@@ -148,13 +165,16 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "wwe": false,
     "yahoo": false,
     "yupptv": false,
+    "opera": false,
+    "ameba": false,
+    "tubi": false,
+    "ign": false,
+    "tastemade": false,
+    "baeble": false,
     "iheartradio": true,
-    "pandora": true,
-    "plex_m": true,
-    "spotify": true,
-    "vevo_m": true
+    "pandora": true
   }
-  ]
+]
 ```
 The first TiVo listed in the file is considered the "default" box and will be the one selected when the skill initially launches and if the skill fails to find a requested TiVo name (see below).
 
@@ -167,6 +187,7 @@ Since each TiVo (element) in the array has its own set of video and audio provid
     "address": "192.168.1.72",
     "port": 31339,
     "mini": false,
+    "hydra": false,
     "netflix": false,
     "amazon": true,
     "hbogo": false,
@@ -185,17 +206,21 @@ Since each TiVo (element) in the array has its own set of video and audio provid
     "wwe": false,
     "yahoo": false,
     "yupptv": false,
+    "opera": false,
+    "ameba": false,
+    "tubi": false,
+    "ign": false,
+    "tastemade": false,
+    "baeble": false,
     "iheartradio": true,
-    "pandora": true,
-    "plex_m": true,
-    "spotify": true,
-    "vevo_m": true
+    "pandora": true
   },
   {
     "name": "Bolt",
     "address": "192.168.1.72",
     "port": 31339,
     "mini": false,
+    "hydra": false,
     "netflix": false,
     "amazon": true,
     "hbogo": false,
@@ -214,11 +239,14 @@ Since each TiVo (element) in the array has its own set of video and audio provid
     "wwe": false,
     "yahoo": false,
     "yupptv": false,
+    "opera": false,
+    "ameba": false,
+    "tubi": false,
+    "ign": false,
+    "tastemade": false,
+    "baeble": false,
     "iheartradio": true,
-    "pandora": true,
-    "plex_m": true,
-    "spotify": true,
-    "vevo_m": true
+    "pandora": true
   }
   ]
 ```
