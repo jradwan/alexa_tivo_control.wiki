@@ -90,6 +90,7 @@
    "name": replace <box name> with the name of your TiVo box (ex. "Family Room" or "Man Cave", in double quotes)
    "address": replace <IP address> with the IP address of the TiVo (also in double quotes)
    "mini": set this to true if the TiVo is a Mini (no double quotes)
+   "hydra": set this to true if the TiVo is running the next generation user interface (Hydra)
    ```
    
    If you've hidden unused Video Providers on your TiVo (under Settings & Messages > Settings > Channels > My Video Providers), set the corresponding entries in the file to 'false'. For example: 
@@ -112,15 +113,18 @@
    "wwe": false,
    "yahoo": false,
    "yupptv": false,
+   "opera": false,
+   "ameba": true,
+   "tubi": false,
+   "ign": false,
+   "tastemade": true,
+   "baeble": false
    ```
 
    Audio providers are currently not customizable on the TiVo so those settings should be left as 'true'. If for some reason a provider does *not* appear on your TiVo, you can set the corresponding entry to 'false'.
    ```  
    "iheartradio": true,
    "pandora": true,
-   "plex_m": true,
-   "spotify": false,
-   "vevo_m": true
    ```
 
    These settings are used to dynamically generate remote key-presses for menu navigation so incorrect settings could cause unexpected navigation.
