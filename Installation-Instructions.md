@@ -113,7 +113,7 @@
    "wwe": false,
    "yahoo": false,
    "yupptv": false,
-   "opera": false,
+   "vewd": false,
    "ameba": true,
    "tubi": false,
    "ign": false,
