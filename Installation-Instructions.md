@@ -195,6 +195,8 @@
 
       [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill01.png]]   
    
+      _Note:_  if you're using the skill in the UK, change the Language to "English (U.K.)" (see issue #[48](https://github.com/jradwan/alexa_tivo_control/issues/48)).
+
 13. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the corresponding fields on the Alexa Tester page (see step 11).
 
       [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill02.png]]
