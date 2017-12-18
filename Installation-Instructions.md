@@ -73,16 +73,16 @@
    npm install
    ```
 
-7. Copy $ALEXA_HOME/examples/apps/alexa_tivo_control/example_config.json to config.json:
+7. Copy $ALEXA_HOME/examples/apps/alexa_tivo_control/examples/example_config.json to $ALEXA_HOME/examples/apps/alexa_tivo_control/config.json:
 
    _Linux:_
    ```
-   cp example_config.json config.json
+   cp examples/example_config.json config.json
    ```
 
    _Windows:_
    ```
-   copy example_config.json config.json
+   copy examples\example_config.json config.json
    ```
 
    Edit this new config.json file and make the following changes:
@@ -131,16 +131,16 @@
 
    _Note:_ if you want to control more than one TiVo box, see the advanced setup instructions [here](https://github.com/jradwan/alexa_tivo_control/wiki/Multiple-TiVo-Configuration).
 
-8. Copy $ALEXA_HOME/examples/apps/alexa_tivo_control/example_channels.json to channels.json:
+8. Copy $ALEXA_HOME/examples/apps/alexa_tivo_control/examples/example_channels.json to $ALEXA_HOME/examples/apps/alexa_tivo_control/channels.json:
 
    _Linux/Mac:_
    ```
-   cp example_channels.json channels.json
+   cp examples/example_channels.json channels.json
    ```
 
    _Windows:_
    ```
-   copy example_channels.json channels.json
+   copy examples\example_channels.json channels.json
    ```
 
    Edit this new channels.json file and make the appropriate changes (if desired) as documented [here](https://github.com/jradwan/alexa_tivo_control/wiki/Mapping-Channel-Names).
