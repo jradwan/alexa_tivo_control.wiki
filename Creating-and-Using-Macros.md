@@ -2,7 +2,7 @@ As of v0.6.0, macros can be created to extend TiVo Control with custom user-defi
 ```
 "macros": true
 ```
-in your config.json file. Then make a copy of example_macros.json and name it macros.json. This file will contain an array of your macros in the following format:
+in your config.json file. Then make a copy of examples/example_macros.json and name it macros.json in the skill's root directory. This file will contain an array of your macros in the following format:
 
 ```
   {
