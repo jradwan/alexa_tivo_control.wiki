@@ -131,6 +131,8 @@
 
    _Note:_ if you want to control more than one TiVo box, see the advanced setup instructions [here](https://github.com/jradwan/alexa_tivo_control/wiki/Multiple-TiVo-Configuration).
 
+   _Note #2:_  if you're using the skill outside of the U.S., set the "language" in config.json to "uk" or "ca" accordingly (see issue #[47](https://github.com/jradwan/alexa_tivo_control/issues/47#issuecomment-352619434)).
+
 8. Copy $ALEXA_HOME/examples/apps/alexa_tivo_control/examples/example_channels.json to $ALEXA_HOME/examples/apps/alexa_tivo_control/channels.json:
 
    _Linux/Mac:_
@@ -195,7 +197,7 @@
 
       [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill01.png]]   
    
-      _Note:_  if you're using the skill in the UK, change the Language to "English (U.K.)" (see issue #[48](https://github.com/jradwan/alexa_tivo_control/issues/48)).
+      _Note:_  if you're using the skill outside of the U.S., change the Language accordingly (i.e., to "English (U.K.)") (see issue #[48](https://github.com/jradwan/alexa_tivo_control/issues/48)).
 
 13. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the corresponding fields on the Alexa Tester page (see step 11).
 
@@ -206,6 +208,8 @@
       Next click "Add Slot Type" and enter 'TIVOCOMMAND_SLOT' as the Type. In the Values field, paste in the contents of the [TIVOCOMMAND_SLOT.txt](https://github.com/jradwan/alexa_tivo_control/blob/master/docs/TIVOCOMMAND_SLOT.txt) file:
 
       [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill05.png]]
+
+     If you're using the skill outside of the U.S., create the additional custom slot types (TIVOGENRE_SLOT, TIVOROOM_SLOT, TIVOMOVIE_SLOT, TIVOTVSERIES_SLOT, TIVOTVCHANNEL_SLOT) here as well (see issue #[47](https://github.com/jradwan/alexa_tivo_control/issues/47#issuecomment-352619434)).
 
      Save the interaction model and click Next to move on to the next page.
 
