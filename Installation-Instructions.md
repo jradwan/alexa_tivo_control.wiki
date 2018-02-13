@@ -73,6 +73,12 @@
    npm install
    ```
 
+   _Note:_ [this pull request](https://github.com/alexa-js/alexa-utterances/pull/24) to [alexa-utterances](https://github.com/alexa-js/alexa-utterances) is required to support optional slot types. For now, to make installation easier, a patched copy of the index.js file for alexa-utterances is included in the examples directory. Copy this patched file and overwrite the delivered one (see issue #[24](https://github.com/jradwan/alexa_tivo_control/issues/24) for more details):
+
+   ```
+   cp examples/alexa-utterances_index.js node_modules/alexa-utterances/index.js
+   ```
+
 7. Copy $ALEXA_HOME/examples/apps/alexa_tivo_control/examples/example_config.json to $ALEXA_HOME/examples/apps/alexa_tivo_control/config.json:
 
    _Linux:_
@@ -203,7 +209,7 @@
 
       [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill02.png]]
 
-      _Note:_ if you have not manually applied [this pull request](https://github.com/alexa-js/alexa-utterances/pull/24) to [alexa-utterances](https://github.com/alexa-js/alexa-utterances), you'll need to manually replace the + signs in the generated utterances to their corresponding curly braces (see issue #[24](https://github.com/jradwan/alexa_tivo_control/issues/24) for more details).
+      _Note:_ if you have not manually applied [this pull request](https://github.com/alexa-js/alexa-utterances/pull/24) to [alexa-utterances](https://github.com/alexa-js/alexa-utterances) (or followed the patch instructions in step 6), you'll need to manually replace the + signs in the generated utterances to their corresponding curly braces (see issue #[24](https://github.com/jradwan/alexa_tivo_control/issues/24) for more details).
 
       Next click "Add Slot Type" and enter 'TIVOCOMMAND_SLOT' as the Type. In the Values field, paste in the contents of the [TIVOCOMMAND_SLOT.txt](https://github.com/jradwan/alexa_tivo_control/blob/master/docs/TIVOCOMMAND_SLOT.txt) file:
 
