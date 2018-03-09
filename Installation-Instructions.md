@@ -112,7 +112,6 @@
    "vudu": true,
    "epix": true,
    "hsn": false,
-   "vevo": false,
    "alt": false,
    "flixfling": false,
    "toongoggles": false,
