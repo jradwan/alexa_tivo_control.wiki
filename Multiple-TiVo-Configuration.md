@@ -3,39 +3,38 @@ As of v0.2.0 you can use TiVo Control to control multiple TiVo boxes in your hou
 The [config.json](https://github.com/jradwan/alexa_tivo_control/blob/master/example_config.json) file contains an array called "tivos". Each TiVo element in the array needs to contain the following items between curly braces:
 
 ```
-    {
-      "name": "<box name>",
-      "address": "<IP address>",
-      "port": 31339,
-      "mini": false,
-      "hydra": false,
-      "netflix": true,
-      "amazon": true,
-      "hbogo": true,
-      "xfinityondemand": true,
-      "hulu": true,
-      "youtube": true,
-      "mlbtv": true,
-      "plex": true,
-      "vudu": true,
-      "epix": true,
-      "hsn": true,
-      "vevo": true,
-      "alt": true,
-      "flixfling": true,
-      "toongoggles": true,
-      "wwe": true,
-      "yahoo": true,
-      "yupptv": true,
-      "vewd": true,
-      "ameba": true,
-      "tubi": true,
-      "ign": true,
-      "tastemade": true,
-      "baeble": true,
-      "iheartradio": true,
-      "pandora": true
-    }
+{
+  "name": "<box name>",
+  "address": "<IP address>",
+  "port": 31339,
+  "mini": false,
+  "hydra": false,
+  "netflix": true,
+  "amazon": true,
+  "hbogo": true,
+  "xfinityondemand": true,
+  "hulu": true,
+  "youtube": true,
+  "mlbtv": true,
+  "plex": true,
+  "vudu": true,
+  "epix": true,
+  "hsn": true,
+  "alt": true,
+  "flixfling": true,
+  "toongoggles": true,
+  "wwe": true,
+  "yahoo": true,
+  "yupptv": true,
+  "vewd": true,
+  "ameba": true,
+  "tubi": true,
+  "ign": true,
+  "tastemade": true,
+  "baeble": true,
+  "iheartradio": true,
+  "pandora": true
+}
 ```
 
 This allows you to define multiple TiVos in the file by adding more elements to the array. Just copy/paste the existing element and make the appropriate changes. Be sure to use a comma after the closing curly brace between each element (but you don't need one after the last curly brace before the closing bracket of the array). For example, here's what my config.json file looks like for my TiVo Bolt, Roamio Pro, and two Minis:
@@ -59,7 +58,6 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "vudu": true,
     "epix": true,
     "hsn": true,
-    "vevo": true,
     "alt": true,
     "flixfling": true,
     "toongoggles": true,
@@ -92,7 +90,6 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "vudu": true,
     "epix": false,
     "hsn": false,
-    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -125,7 +122,6 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "vudu": true,
     "epix": false,
     "hsn": false,
-    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -158,7 +154,6 @@ This allows you to define multiple TiVos in the file by adding more elements to 
     "vudu": true,
     "epix": false,
     "hsn": false,
-    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -181,7 +176,7 @@ The first TiVo listed in the file is considered the "default" box and will be th
 Since each TiVo (element) in the array has its own set of video and audio providers, you can customize those various options to match the settings on each box. You can have as many entries as you like, even duplicates with a different name. For example, if you wanted to refer to a TiVo as "Family Room" _or_ "Bolt" you'd set up your array like this:
 
 ```
-  "tivos": [
+"tivos": [
   {
     "name": "Family Room",
     "address": "192.168.1.72",
@@ -199,7 +194,6 @@ Since each TiVo (element) in the array has its own set of video and audio provid
     "vudu": true,
     "epix": false,
     "hsn": false,
-    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -232,7 +226,6 @@ Since each TiVo (element) in the array has its own set of video and audio provid
     "vudu": true,
     "epix": false,
     "hsn": false,
-    "vevo": false,
     "alt": false,
     "flixfling": false,
     "toongoggles": false,
@@ -248,7 +241,7 @@ Since each TiVo (element) in the array has its own set of video and audio provid
     "iheartradio": true,
     "pandora": true
   }
-  ]
+]
 ```
 Since both of those entries refer to the same TiVo box, make sure the video and audio provider settings match. The only difference should be the "name" field.
 
