@@ -1,3 +1,6 @@
+- - -
+## Install
+
 1. Install Node Version Manager.
 
    _Linux/Mac:_ [nvm](https://github.com/creationix/nvm)
@@ -78,6 +81,8 @@
    ```
    cp examples/alexa-utterances_index.js node_modules/alexa-utterances/index.js
    ```
+- - -
+## Configure
 
 7. Copy $ALEXA_HOME/examples/apps/alexa_tivo_control/examples/example_config.json to $ALEXA_HOME/examples/apps/alexa_tivo_control/config.json:
 
@@ -152,6 +157,9 @@
 
    Edit this new channels.json file and make the appropriate changes (if desired) as documented [here](https://github.com/jradwan/alexa_tivo_control/wiki/Mapping-Channel-Names).
 
+- - -
+## Test
+
 9. Start the alexa-app-server:
    ```
    cd $ALEXA_HOME/examples
@@ -197,42 +205,76 @@
       [2016-12-21T19:36:06.188Z] Sending Prefixed Command: IRCODE PLAY
       ```
       You can test the other intents (such as launching the video/audio providers) on this page to confirm your configuration settings.
+
+- - -
+## Link
    
-12. In order to link TiVo Control to your Alexa device, you'll need an [Amazon Developer](https://developer.amazon.com/home.html) account and your alexa-app-server _must_ be available over the public internet via SSL (HTTPS). In the Alexa Skills Kit area of the developer console, click "Add a New Skill." Name your skill (ex. TiVo Control) and set an invocation name (ex. tivo).
+12. In order to link TiVo Control to your Alexa device, you'll need an [Amazon Developer](https://developer.amazon.com/home.html) account and your alexa-app-server _must_ be available over the public internet via SSL (HTTPS). In the Alexa Skills Kit Developer Console, click "Create Skill," name your skill (ex. TiVo Control) and choose the Custom model. 
 
-      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill01.png]]   
+    _Note:_  if you're using the skill outside of the U.S., change the Language accordingly (i.e., to "English (UK)") (see issue #[48](https://github.com/jradwan/alexa_tivo_control/issues/48)).
+
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill-lang.png]]   
+
+13. On the Build tab under the Interaction Model section, select the Invocation page and set an invocation name (ex. tivo).
+
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill-invocation.png]]   
    
-      _Note:_  if you're using the skill outside of the U.S., change the Language accordingly (i.e., to "English (U.K.)") (see issue #[48](https://github.com/jradwan/alexa_tivo_control/issues/48)).
+14. Still on the Build tab, under the Interaction Model section, click on the "JSON Editor" page. Highlight the existing intents and types sections and delete them:
 
-13. On the Interaction Model page, copy in the "Intent Schema" and "Sample Utterances" text from the corresponding fields on the Alexa Tester page (see step 11).
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill-json-editor-delete.png]]
 
-      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill02.png]]
+	In a separate browser tab, connect to your alexa-app-server's Alexa Tester endpoint (from step 11) with the "?schema&schemaType=skillBuilder" parameter at the end of the URL (ex. http://localhost:8080/alexa/tivo_control?schema&schemaType=skillBuilder). You should get a page JSON-formatted text containing all of the skill's intents and types (slots):
+	
+    ```	
+    {
+        "intents": [
+           {
+              "name": "Help",
+              "samples": [
+                 "for help",
+                 "help",
+                 "for assistance",
+                 "assistance"
+              ]
+           },
+    ```	
+	   
+    Copy the contents of that page (except for the first and last lines, the opening and closing braces) and paste them into the JSON editor, after the "invocationName" line. Click "Save Model" and the JSON should be saved and validated. The Intents and Slot Types areas should update to reflect the information you just pasted into the JSON editor.
 
-      _Note:_ if you have not manually applied [this pull request](https://github.com/alexa-js/alexa-utterances/pull/24) to [alexa-utterances](https://github.com/alexa-js/alexa-utterances) (or followed the patch instructions in step 6), you'll need to manually replace the + signs in the generated utterances to their corresponding curly braces (see issue #[24](https://github.com/jradwan/alexa_tivo_control/issues/24) for more details).
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill-json-editor-paste.png]]
 
-      Next click "Add Slot Type" and enter 'TIVOCOMMAND_SLOT' as the Type. In the Values field, paste in the contents of the [TIVOCOMMAND_SLOT.txt](https://github.com/jradwan/alexa_tivo_control/blob/master/docs/TIVOCOMMAND_SLOT.txt) file:
+      _Note:_ if you have not manually applied [this pull request](https://github.com/alexa-js/alexa-utterances/pull/24) to [alexa-utterances](https://github.com/alexa-js/alexa-utterances) (or followed the patch instructions in step 6), you'll need to manually replace the + signs in the generated schema with their corresponding curly braces (see issue #[24](https://github.com/jradwan/alexa_tivo_control/issues/24) for more details).
 
-      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill05.png]]
+     If you're using the skill outside of the U.S., you'll need to customize the additional custom slot types (TIVOGENRE_SLOT, TIVOROOM_SLOT, TIVOMOVIE_SLOT, TIVOTVSERIES_SLOT, TIVOTVCHANNEL_SLOT) here as well (see issue #[47](https://github.com/jradwan/alexa_tivo_control/issues/47#issuecomment-352619434)). Remove the defaults from each TIVOxxxx_SLOT and add your own custom values.
+	 
+	 Now click "Build Model" to create the interaction model for the skill.
 
-     If you're using the skill outside of the U.S., create the additional custom slot types (TIVOGENRE_SLOT, TIVOROOM_SLOT, TIVOMOVIE_SLOT, TIVOTVSERIES_SLOT, TIVOTVCHANNEL_SLOT) here as well (see issue #[47](https://github.com/jradwan/alexa_tivo_control/issues/47#issuecomment-352619434)).
+15. Still on the Build tab, click on the Endpoint section. You have two Endpoint options for directing the skill to your alexa-app-server:
 
-     Save the interaction model and click Next to move on to the next page.
-
-14. On the Configuration page you have two Endpoint options for directing the skill to your alexa-app-server:
-
-      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill03.png]]
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill-endpoint.png]]
 
       _HTTPS_ (recommended): requires an SSL certificate ([self-signed](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/docs/testing-an-alexa-skill#create-a-private-key-and-self-signed-certificate-for-testing), [letsencrypt](https://letsencrypt.org/), etc.). Fill in the URL of your alexa-app-server and TiVo Control endpoint (see screenshot above for an example). Remember the URL _must_ be accessible via HTTPS over the public internet (setting that up is outside the scope of this document, but see [here](https://github.com/jradwan/alexa_tivo_control/issues/14) for some discussion/tips and check the "Enabling HTTPs" section of the alexa-app-server [README](https://github.com/alexa-js/alexa-app-server/blob/master/README.md)).
 
       _Lambda_: if you can't (or don't want to) use your own SSL/HTTPS setup, you can follow the instructions [here](https://community.home-assistant.io/t/aws-lambda-proxy-custom-alexa-skill-when-you-dont-have-https/5230) to create a Lambda function that will proxy HTTPS traffic from the skill to your alexa-app-server over plain HTTP, eliminating the need to get a certificate. See [here](https://github.com/jradwan/alexa_tivo_control/issues/14#issuecomment-280893207) for more details. 
+	  
+	  Click "Save Endpoints."
 
-15. Save the skill. Copy the "Application Id" from the "Skill Information Page" into the alexaAppId attribute in the config.json file (from step 7 above) and restart your alexa-app-server.
+16. Click on "Your Skills" at the top of the page to go back to your list of Alexa skills. Click on the application ID under your skill's name to copy it to your clipboard. Paste it into the alexaAppId attribute in the config.json file (from step 7 above) and restart your alexa-app-server.
 
-16. On the Test page, enter a sample utterance (ex. pause) and click "Ask TiVo Control." If your setup is correct, the Alexa skill on the Amazon servers will send a JSON request to your endpoint and a response should be received.
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill-copy-id.png]]
 
-      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill04.png]]
+17. Click "Edit" to go back into the skill editor and then click on the Test tab and turn on the Test switch. Enter a sample utterance (ex. "ask tivo for help") and press Enter. If your setup is correct, the Alexa skill on the Amazon servers will send a JSON request to your endpoint and a response should be received.
+
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill-test.png]]
    
-17. The skill should now be active on your developer account (as a skill in test mode). You can confirm this by looking at the "Your Skills" page on your Alexa web page or app. Test it out by asking Alexa to control your TiVo and watch the magic happen!
+18. (optional) If you want, click on the Launch tab and complete the Skill Preview section (public name, description, sample phrases, icons, etc.). This will give your skill a more polished look when viewed in your Alexa skills list. 
+
+19. The skill should now be active on your developer account (as a skill in test mode). You can confirm this by looking at the "Your Skills" page on your Alexa web page or app. 
+
+      [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-skill-mobile.png]]
+
+     Test it out by asking Alexa to control your TiVo and watch the magic happen!
+	 
       ```
       Alexa, tell TiVo to pause
       Alexa, tell TiVo to replay
@@ -247,7 +289,7 @@
 
       If you don't have a physical Alexa-enabled device (like an Echo, Dot, or Tap), check out [echosim.io](https://echosim.io), the Alexa Skill Testing Tool that simulates an Echo in your browser.
 
-18. (optional) Having your alexa-app-server available to the public internet means anyone could theoretically control your TiVo through the Alexa Tester. Once you have confirmed the skill is working, both via the Tester and the Alexa Skills page, you should enable verification in alexa-app-server by adding the debug and verify lines shown below to your server.js file:
+20. (optional) Having your alexa-app-server available to the public internet means anyone could theoretically control your TiVo through the alexa-app-server's Alexa Tester. Once you have confirmed the skill is working, both via the Test tab in the Developer Console and the Alexa Tester, you should enable verification in alexa-app-server by adding the debug and verify lines shown below to your server.js file:
       ```
       var AlexaAppServer = require("../index.js");
 
@@ -264,7 +306,7 @@
       ```
       {"status":"failure","reason":"The signaturecertchainurl HTTP request header is invalid!"}
       ```
-      You can turn the tester back on when needed by temporarily commenting out the debug and verify lines in server.js:
+      You can turn the simulator back on when needed by temporarily commenting out the debug and verify lines in server.js:
       ```
       var AlexaAppServer = require("../index.js");
 
@@ -277,4 +319,4 @@
       });
       ```   
 
-      _Note_: If you chose to use the Lambda HTTPS proxy as your endpoint in step 14, you can't use the verifier.
+      _Note_: If you chose to use the Lambda HTTPS proxy as your endpoint in step 15, you can't use the verifier.
