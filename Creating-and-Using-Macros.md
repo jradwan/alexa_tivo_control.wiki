@@ -12,7 +12,7 @@ in your config.json file. Then make a copy of examples/example_macros.json and n
   },
 ```
 
-Refer to the [TIVOCOMMAND_SLOT.txt](https://github.com/jradwan/alexa_tivo_control/blob/master/docs/TIVOCOMMAND_SLOT.txt) for available commands. A sample macros.json file might look like this:
+Refer to the values in [TIVOCOMMAND_SLOT](https://github.com/jradwan/alexa_tivo_control/blob/94eee637a06925401ddf65cc2bac66fadf71a14b/app.js#L84) for available commands. A sample macros.json file might look like this:
 
 ```
 [
@@ -45,7 +45,7 @@ To "pause" a macro (i.e., wait for an app to launch before continuing), use the 
 ```
 will drop to live TV and switch to channel 1148, wait 5 seconds and change to channel 1008, wait 10 seconds and finally change to channel 1013.
 
-To assist Alexa with the voice matching of your macro names, add a custom TIVOMACRO_SLOT slot to your skill's interaction model and add your macro names to it as values:
+To assist Alexa with the voice matching of your macro names, update the TIVOMACRO_SLOT slot in your skill's interaction model and add your macro names to it as values:
 
 [[https://github.com/jradwan/alexa_tivo_control/blob/master/docs/alexa-macro-slot.png]]
 
